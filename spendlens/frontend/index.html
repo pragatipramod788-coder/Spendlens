@@ -1,0 +1,386 @@
+<!--
+  FRONT END - index.html
+  What it does: the structure of every page (login, sign up, home, about, dashboard, profile).
+  Only text and layout live here. Colours are in style.css, behaviour is in script.js.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpendLens – Know where your money goes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+<!-- Fonts: Playfair Display (headings) + Poppins (text). If offline, the fallbacks below are used. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =====================================================
+     PICTURES (drawn with code, no image files needed).
+     They use your theme colours, so they change with :root.
+     ===================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#3a1822" flood-opacity=".22"/>
+    </filter>
+  </defs>
+
+  <!-- Picture 1: dashboard card with score ring, bars and UPI chip -->
+  <symbol id="art-dash" viewBox="0 0 420 320">
+    <circle cx="210" cy="165" r="140" fill="#fff" opacity=".12"/>
+    <g filter="url(#sh)"><rect x="60" y="50" width="270" height="200" rx="22" fill="#fff"/></g>
+    <circle cx="130" cy="125" r="38" fill="none" stroke="#fde9ef" stroke-width="12"/>
+    <circle cx="130" cy="125" r="38" fill="none" style="stroke:var(--main)" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="196 239" transform="rotate(-90 130 125)"/>
+    <text x="130" y="134" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--main-dark)">82</text>
+    <rect x="190" y="95" width="110" height="10" rx="5" fill="#f6dfe6"/>
+    <rect x="190" y="117" width="80" height="10" rx="5" fill="#f6dfe6"/>
+    <rect x="190" y="139" width="95" height="10" rx="5" fill="#f6dfe6"/>
+    <rect x="92" y="205" width="22" height="25" rx="5" fill="#f3b8c9"/>
+    <rect x="128" y="190" width="22" height="40" rx="5" fill="#e28aa5"/>
+    <rect x="164" y="175" width="22" height="55" rx="5" style="fill:var(--main2)"/>
+    <rect x="200" y="195" width="22" height="35" rx="5" fill="#e28aa5"/>
+    <rect x="236" y="165" width="22" height="65" rx="5" style="fill:var(--main)"/>
+    <rect x="272" y="183" width="22" height="47" rx="5" fill="#f3b8c9"/>
+    <g filter="url(#sh)"><rect x="285" y="205" width="115" height="58" rx="16" fill="#fff"/></g>
+    <circle cx="314" cy="234" r="15" fill="#fde9ef"/>
+    <text x="314" y="240" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--main)">₹</text>
+    <rect x="337" y="223" width="48" height="8" rx="4" fill="#f6dfe6"/>
+    <rect x="337" y="238" width="32" height="8" rx="4" fill="#f6dfe6"/>
+    <circle cx="52" cy="240" r="27" style="fill:var(--accent)"/>
+    <circle cx="52" cy="240" r="20" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+    <text x="52" y="249" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">₹</text>
+    <circle cx="372" cy="80" r="19" style="fill:var(--accent)"/>
+    <text x="372" y="87" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">₹</text>
+    <g filter="url(#sh)"><rect x="34" y="34" width="104" height="36" rx="18" fill="#fff"/></g>
+    <circle cx="55" cy="52" r="10" style="fill:var(--good)"/>
+    <path d="M50 52 l4 4 l7 -8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="73" y="57" font-size="13" font-weight="600" style="fill:var(--text)">Score up</text>
+  </symbol>
+
+  <!-- Picture 2: magnifier over a receipt (About page) -->
+  <symbol id="art-search" viewBox="0 0 420 300">
+    <circle cx="210" cy="150" r="130" fill="#fff" opacity=".12"/>
+    <g filter="url(#sh)"><rect x="95" y="28" width="170" height="228" rx="16" fill="#fff"/></g>
+    <rect x="120" y="52" width="80" height="12" rx="6" style="fill:var(--main)"/>
+    <circle cx="128" cy="96" r="8" fill="#e28aa5"/><rect x="146" y="91" width="60" height="9" rx="4.5" fill="#f6dfe6"/><rect x="215" y="91" width="32" height="9" rx="4.5" fill="#f3b8c9"/>
+    <circle cx="128" cy="128" r="8" style="fill:var(--accent)"/><rect x="146" y="123" width="50" height="9" rx="4.5" fill="#f6dfe6"/><rect x="215" y="123" width="32" height="9" rx="4.5" fill="#f3b8c9"/>
+    <circle cx="128" cy="160" r="8" style="fill:var(--good)"/><rect x="146" y="155" width="66" height="9" rx="4.5" fill="#f6dfe6"/><rect x="223" y="155" width="24" height="9" rx="4.5" fill="#f3b8c9"/>
+    <circle cx="128" cy="192" r="8" style="fill:var(--main2)"/><rect x="146" y="187" width="44" height="9" rx="4.5" fill="#f6dfe6"/><rect x="215" y="187" width="32" height="9" rx="4.5" fill="#f3b8c9"/>
+    <line x1="292" y1="214" x2="340" y2="262" stroke-width="16" stroke-linecap="round" style="stroke:var(--accent)"/>
+    <circle cx="250" cy="172" r="56" fill="#fff" fill-opacity=".72" stroke-width="10" style="stroke:var(--accent)"/>
+    <text x="250" y="186" text-anchor="middle" font-size="42" font-weight="700" style="fill:var(--main)">₹</text>
+    <g filter="url(#sh)"><rect x="30" y="66" width="74" height="32" rx="16" fill="#fff"/></g>
+    <text x="67" y="87" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--main)">Food</text>
+    <g filter="url(#sh)"><rect x="296" y="46" width="82" height="32" rx="16" fill="#fff"/></g>
+    <text x="337" y="67" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--main)">Travel</text>
+    <g filter="url(#sh)"><rect x="40" y="206" width="66" height="32" rx="16" fill="#fff"/></g>
+    <text x="73" y="227" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--main)">UPI</text>
+  </symbol>
+
+  <!-- Picture 3: upload a statement (empty dashboard) -->
+  <symbol id="art-upload" viewBox="0 0 300 220">
+    <circle cx="150" cy="110" r="95" fill="#fde9ef"/>
+    <g filter="url(#sh)"><rect x="95" y="36" width="110" height="140" rx="14" fill="#fff"/></g>
+    <rect x="112" y="58" width="76" height="9" rx="4.5" fill="#f6dfe6"/>
+    <rect x="112" y="78" width="56" height="9" rx="4.5" fill="#f6dfe6"/>
+    <rect x="112" y="98" width="68" height="9" rx="4.5" fill="#f6dfe6"/>
+    <rect x="112" y="118" width="44" height="9" rx="4.5" fill="#f6dfe6"/>
+    <circle cx="198" cy="160" r="30" style="fill:var(--main)"/>
+    <path d="M198 174 V148 M186 159 L198 147 L210 159" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="66" cy="62" r="7" style="fill:var(--accent)"/>
+    <circle cx="240" cy="52" r="5" style="fill:var(--main2)"/>
+    <circle cx="60" cy="150" r="4" style="fill:var(--main2)"/>
+  </symbol>
+</svg>
+
+<!-- ===== TOP BAR ===== -->
+<div id="topbar">
+  <button id="back" hidden>&larr; Back</button>
+  <a class="brand" data-go="home"><span class="logo">₹</span>SpendLens</a>
+  <span class="spacer"></span>
+  <button id="menuBtn" aria-label="Menu">☰</button>
+  <nav id="nav">
+    <a href="#home" data-go="home" data-auth="in">Home</a>
+    <a href="#about" data-go="about" data-auth="both">About Us</a>
+    <a href="#dashboard" data-go="dashboard" data-auth="in">Dashboard</a>
+    <a href="#profile" data-go="profile" data-auth="in">Profile</a>
+    <a href="#login" data-go="login" data-auth="out">Log in</a>
+    <a href="#signup" data-go="signup" data-auth="out" class="navbtn">Sign up</a>
+    <button id="logout" data-auth="in" class="navbtn">Log out</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- =====================================================
+       PAGE: LOGIN
+       ===================================================== -->
+  <div class="view" id="view-login">
+    <div class="auth-wrap">
+      <div class="auth-art">
+        <svg class="art" viewBox="0 0 420 320"><use href="#art-dash"/></svg>
+        <h2>Know where your money goes</h2>
+        <p>Log in to check your UPI spending and your SpendScore.</p>
+      </div>
+      <div class="card auth">
+        <h2>Log in</h2>
+        <p class="sub soft">Use the account you created.</p>
+        <form id="loginForm">
+          <div class="field"><label for="li-email">Email</label>
+            <input id="li-email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="li-pass">Password</label>
+            <input id="li-pass" type="password" required autocomplete="current-password"></div>
+          <button class="btn" type="submit">Log in</button>
+          <p class="msg" id="li-msg" role="alert"></p>
+        </form>
+        <p class="swap soft">New here? <button class="link" data-go="signup" type="button">Create an account</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       PAGE: SIGN UP
+       ===================================================== -->
+  <div class="view" id="view-signup" hidden>
+    <div class="auth-wrap">
+      <div class="auth-art">
+        <svg class="art" viewBox="0 0 420 320"><use href="#art-dash"/></svg>
+        <h2>Create your account</h2>
+        <p>It takes less than a minute. Your statements are never saved.</p>
+      </div>
+      <div class="card auth">
+        <h2>Sign up</h2>
+        <p class="sub soft">Your account is saved in this browser.</p>
+        <form id="signupForm">
+          <div class="field"><label for="su-name">Full name</label>
+            <input id="su-name" type="text" required autocomplete="name"></div>
+          <div class="field"><label for="su-email">Email</label>
+            <input id="su-email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="su-pass">Password (min 6 characters)</label>
+            <input id="su-pass" type="password" required autocomplete="new-password"></div>
+          <div class="field"><label for="su-pass2">Confirm password</label>
+            <input id="su-pass2" type="password" required autocomplete="new-password"></div>
+          <button class="btn" type="submit">Create account</button>
+          <p class="msg" id="su-msg" role="alert"></p>
+        </form>
+        <p class="swap soft">Already have an account? <button class="link" data-go="login" type="button">Log in</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       PAGE: HOME (after login)
+       ===================================================== -->
+  <div class="view" id="view-home" hidden>
+    <section class="hero">
+      <div>
+        <span class="badge">✨ Smart money tracking</span>
+        <h1>Hi <span id="hello"></span>, see where your money really goes.</h1>
+        <p>Upload a bank or UPI statement and get your categories, UPI spending, recurring bills and one simple SpendScore.</p>
+        <div class="hero-btns">
+          <button class="btn gold" data-go="dashboard">Go to my dashboard</button>
+          <button class="btn light" data-go="about">About SpendLens</button>
+        </div>
+      </div>
+      <svg class="art" viewBox="0 0 420 320"><use href="#art-dash"/></svg>
+    </section>
+
+    <div class="stats" id="glance"></div>
+
+    <h2 class="section-title">What you can do</h2>
+    <p class="section-sub">Everything you need to understand your spending, in one place.</p>
+    <div class="features">
+      <div class="feature"><div class="ficon">📊</div><h3>Smart categories</h3><p>Food, travel, bills and more are sorted for you automatically.</p></div>
+      <div class="feature"><div class="ficon">📱</div><h3>UPI check</h3><p>See how much you spent through UPI and where it went.</p></div>
+      <div class="feature"><div class="ficon">🏆</div><h3>SpendScore</h3><p>One score out of 100 that shows how healthy your spending is.</p></div>
+      <div class="feature"><div class="ficon">🔁</div><h3>Recurring &amp; spikes</h3><p>Spot monthly payments and unusually large expenses quickly.</p></div>
+    </div>
+
+    <h2 class="section-title">How it works</h2>
+    <p class="section-sub">Three easy steps.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Upload</h3><p>Choose your CSV or PDF statement on the dashboard.</p></div>
+      <div class="step"><div class="num">2</div><h3>We analyse</h3><p>Every expense is sorted and checked in seconds.</p></div>
+      <div class="step"><div class="num">3</div><h3>You improve</h3><p>Read your score and tips, then spend smarter next month.</p></div>
+    </div>
+
+    <div class="card cta">
+      <h2>Ready to check your SpendScore?</h2>
+      <p>It only takes a minute.</p>
+      <button class="btn gold" data-go="dashboard">Upload a statement</button>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       PAGE: ABOUT US (edit the text and the team below)
+       ===================================================== -->
+  <div class="view" id="view-about" hidden>
+    <section class="hero">
+      <div>
+        <span class="badge">About us</span>
+        <h1>About SpendLens</h1>
+        <p>SpendLens is a free website that reads your bank or UPI statement and shows you, in one clear dashboard,
+        where your money goes every month.</p>
+      </div>
+      <svg class="art" viewBox="0 0 420 300"><use href="#art-search"/></svg>
+    </section>
+
+    <h2 class="section-title">What this site does</h2>
+    <p class="section-sub">Most of us check our balance but never see where the money went. SpendLens fixes that.</p>
+    <div class="features">
+      <div class="feature"><div class="ficon">📊</div><h3>Sorts your expenses</h3><p>Each payment goes into a category such as Food, Travel, Shopping, Bills or Subscriptions.</p></div>
+      <div class="feature"><div class="ficon">📱</div><h3>Checks your UPI</h3><p>Finds every UPI payment and shows the total, the share and your top merchants.</p></div>
+      <div class="feature"><div class="ficon">🔁</div><h3>Finds patterns</h3><p>Detects monthly recurring payments and unusual spikes in spending.</p></div>
+      <div class="feature"><div class="ficon">💡</div><h3>Gives tips</h3><p>Simple advice on what to improve, based on your own numbers.</p></div>
+    </div>
+
+    <h2 class="section-title">How the SpendScore works</h2>
+    <p class="section-sub">Your score is out of 100. Four rules, 25 points each. Higher is healthier.</p>
+    <div class="features">
+      <div class="feature"><div class="ficon">⚡</div><h3>Spike control</h3><p>Fewer unusual, very large payments means more points.</p></div>
+      <div class="feature"><div class="ficon">📈</div><h3>Monthly trend</h3><p>Spending that stays steady or goes down scores better.</p></div>
+      <div class="feature"><div class="ficon">🍔</div><h3>Wants vs needs</h3><p>A smaller share on Food and Shopping scores better.</p></div>
+      <div class="feature"><div class="ficon">📺</div><h3>Subscriptions</h3><p>Fewer unused subscriptions leave you with more points.</p></div>
+    </div>
+
+    <h2 class="section-title">Your privacy</h2>
+    <div class="card">
+      <ul class="plain">
+        <li>Your statement is read in memory and is never saved on our server.</li>
+        <li>Your account and your latest results stay in your own browser.</li>
+        <li>We do not sell or share your data.</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">The team</h2>
+    <div class="card">
+      <!-- To add a person, copy one "member" block and change the letter, name and role -->
+      <div class="team">
+        <div class="member">
+          <div class="avatar">P</div>
+          <b>Pragati</b><br><span class="soft">Developer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       PAGE: DASHBOARD (upload + this user's results)
+       ===================================================== -->
+  <div class="view" id="view-dashboard" hidden>
+    <section class="hero small">
+      <h1>Your dashboard</h1>
+      <p id="dashSub">Upload a statement to see your SpendScore.</p>
+    </section>
+
+    <div class="card" style="margin-top:18px">
+      <label id="drop">
+        <input type="file" id="file" accept=".csv,.pdf">
+        <div class="big">📄</div>
+        <b>Choose a CSV or PDF statement</b><br>
+        <span class="soft">or drop it here. Your file is not saved.</span>
+      </label>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+
+    <!-- Shown until the user uploads their first statement -->
+    <div class="card empty" id="dashEmpty">
+      <svg class="art" viewBox="0 0 300 220"><use href="#art-upload"/></svg>
+      <h2>No statement yet</h2>
+      <p class="soft">Upload your first statement above and your SpendScore, UPI check and charts will appear here.</p>
+    </div>
+
+    <!-- Shown after an upload -->
+    <div id="dashResults" hidden>
+      <div class="card score">
+        <div class="ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="track" cx="60" cy="60" r="50"/>
+            <circle class="fill" id="ring" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="centre">
+            <span class="num" id="scoreNum">0</span>
+            <span class="soft">out of 100</span>
+            <span class="grade" id="grade"></span>
+          </div>
+        </div>
+        <div>
+          <h2>Your SpendScore</h2>
+          <div id="factors"></div>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="two">
+        <div class="card"><h2>📱 UPI check</h2><div id="upi"></div></div>
+        <div class="card">
+          <h2>By category</h2>
+          <div class="donut" id="donut"></div>
+          <ul class="legend" id="legend"></ul>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="card"><h2>By month</h2><div id="months"></div></div>
+        <div class="card"><h2>💡 Smart tips</h2><div id="tips"></div></div>
+      </div>
+
+      <div class="two">
+        <div class="card"><h2>🔁 Recurring payments</h2><ul class="plain" id="recurring"></ul></div>
+        <div class="card"><h2>⚠️ Unusual spikes</h2><ul class="plain" id="spikes"></ul></div>
+      </div>
+
+      <div class="card">
+        <h2>All expenses</h2>
+        <input class="search" id="q" placeholder="Search by name or category…">
+        <div class="scroll"><table id="table"></table></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       PAGE: PROFILE
+       ===================================================== -->
+  <div class="view" id="view-profile" hidden>
+    <section class="hero small">
+      <div class="profile">
+        <div class="avatar" id="avatar"></div>
+        <div><h1 id="acc-name" style="margin:0"></h1><p id="acc-email" style="margin:0"></p></div>
+      </div>
+    </section>
+
+    <div class="stats" id="acc-stats"></div>
+
+    <div class="two">
+      <div class="card">
+        <h2>Score history</h2>
+        <ul class="history" id="history"></ul>
+      </div>
+      <div class="card">
+        <h2>Edit profile</h2>
+        <form id="nameForm" class="inline-form">
+          <input id="newName" type="text" required placeholder="Your name" aria-label="Your name">
+          <button class="btn" type="submit">Save name</button>
+        </form>
+        <p class="msg ok" id="name-msg" role="status"></p>
+        <p class="soft" id="acc-since"></p>
+        <div class="btn-row">
+          <button class="btn ghost" id="acc-logout">Log out</button>
+          <button class="btn danger" id="acc-delete">Delete account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+<footer>© 2026 SpendLens · your statement is never saved</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
